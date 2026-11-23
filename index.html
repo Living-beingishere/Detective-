@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>قۆناغی یەکەم: دۆسییەی خانووە کۆنەکە</title>
+<title>قۆناغی یەکەم و دووەم — توێژەری ئەدەبی</title>
 <style>
   @import url('https://fonts.googleapis.com/css2?family=Noto+Naskh+Arabic:wght@400;600;700&family=Vazirmatn:wght@400;600;800&display=swap');
   :root {
@@ -31,7 +31,7 @@
     position: sticky;
     top: 0;
     z-index: 50;
-    background: rgba(15, 17, 21, 0.94);
+    background: rgba(15, 17, 21, 0.95);
     backdrop-filter: blur(8px);
     border-bottom: 1px solid #2d3340;
     padding: 10px 16px;
@@ -62,34 +62,36 @@
   }
   .stats-bar {
     display: flex;
-    gap: 14px;
-    font-size: 0.9rem;
+    gap: 12px;
+    font-size: 0.88rem;
     font-weight: 600;
     align-items: center;
+    flex-wrap: wrap;
   }
   .stat-box span { color: #fbbf24; }
   .stat-box.err span { color: #f87171; }
-  .sound-btn, .rank-btn {
+  .sound-btn, .rank-btn, .notebook-btn, .reset-btn {
     background: #232936;
     color: #fbbf24;
     border: 1px solid #3b4252;
     border-radius: 8px;
     padding: 4px 10px;
-    font-size: 0.85rem;
+    font-size: 0.82rem;
     cursor: pointer;
     font-family: inherit;
     font-weight: 700;
   }
-  .sound-btn:hover, .rank-btn:hover { background: #2d3444; }
+  .reset-btn { color: #fca5a5; border-color: #7f1d1d; }
+  .sound-btn:hover, .rank-btn:hover, .notebook-btn:hover, .reset-btn:hover { background: #2d3444; }
   .top-rank-bar {
     display: flex;
-    justify-content: flex-start;
-    max-width: 820px;
+    justify-content: space-between;
+    max-width: 840px;
     margin: 14px auto 0;
     padding: 0 16px;
   }
   .container {
-    max-width: 820px;
+    max-width: 840px;
     margin: 14px auto 24px;
     padding: 0 16px 60px;
   }
@@ -108,7 +110,7 @@
   }
   .stages-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
     gap: 12px;
     margin: 18px 0 22px;
   }
@@ -160,9 +162,7 @@
     cursor: pointer;
     transition: 0.2s;
   }
-  .poem-word:hover {
-    background: rgba(220, 38, 38, 0.14);
-  }
+  .poem-word:hover { background: rgba(220, 38, 38, 0.14); }
   .red-circle {
     display: inline-block;
     border: 2.5px solid #dc2626 !important;
@@ -172,10 +172,7 @@
     background: rgba(220, 38, 38, 0.12) !important;
     font-weight: 700;
   }
-  h1, h2, h3 {
-    color: #fbbf24;
-    margin-top: 0;
-  }
+  h1, h2, h3 { color: #fbbf24; margin-top: 0; }
   .quote {
     border-right: 3px solid var(--accent);
     padding-right: 14px;
@@ -183,16 +180,16 @@
     font-style: italic;
     margin: 12px 0;
   }
-  input[type="text"], input[type="number"] {
+  input[type="text"], input[type="number"], select {
     width: 100%;
     padding: 12px 14px;
     border-radius: 10px;
     border: 1px solid #3b4252;
     background: #0f131a;
     color: #fff;
-    font-size: 1.05rem;
+    font-size: 1.02rem;
     font-family: inherit;
-    margin: 8px 0 14px;
+    margin: 6px 0 14px;
   }
   .lock-inputs {
     display: flex;
@@ -257,6 +254,31 @@
     border-top: 8px solid #b45309;
     margin-top: 16px;
   }
+  .cloud-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+    gap: 10px;
+    margin: 12px 0;
+  }
+  .cloud-node {
+    background: #1c2433;
+    border: 1.5px solid #38bdf8;
+    color: #e0f2fe;
+    border-radius: 999px;
+    padding: 10px 14px;
+    text-align: center;
+    font-weight: 700;
+    cursor: pointer;
+  }
+  .cloud-node.selected {
+    background: #0369a1;
+    border-color: #7dd3fc;
+  }
+  .cloud-node.linked {
+    background: rgba(22, 163, 74, 0.25);
+    border-color: #22c55e;
+    color: #dcfce7;
+  }
   .modal-backdrop {
     position: fixed;
     inset: 0;
@@ -271,10 +293,10 @@
     background: #181c23;
     border: 1px solid #374151;
     border-radius: 16px;
-    max-width: 520px;
+    max-width: 580px;
     width: 100%;
     padding: 22px;
-    max-height: 80vh;
+    max-height: 82vh;
     overflow-y: auto;
   }
   .rank-row {
@@ -290,81 +312,110 @@
   .rank-row.gold { background: rgba(250, 204, 21, 0.18); border-color: #facc15; color: #fef08a; font-weight: 800; }
   .rank-row.silver { background: rgba(203, 213, 225, 0.16); border-color: #cbd5e1; color: #f1f5f9; font-weight: 700; }
   .rank-row.bronze { background: rgba(217, 119, 6, 0.22); border-color: #d97706; color: #fed7aa; font-weight: 700; }
+  .rank-tabs { display: flex; gap: 8px; margin-bottom: 14px; }
+  .rank-tab-btn {
+    flex: 1;
+    padding: 8px 12px;
+    border-radius: 10px;
+    border: 1px solid #3b4252;
+    background: #222834;
+    color: #e5e7eb;
+    font-family: inherit;
+    font-weight: 700;
+    cursor: pointer;
+  }
+  .rank-tab-btn.active { background: var(--accent); color: #fff; border-color: #fbbf24; }
   .hidden { display: none !important; }
 </style>
 </head>
 <body>
 <div class="hud hidden" id="hud">
   <div class="stages-bar">
-    <span class="stage-pill active">قۆناغی ١</span>
-    <span class="stage-pill">قۆناغی ٢</span>
-    <span class="stage-pill">قۆناغی ٣</span>
-    <span class="stage-pill">قۆناغی ٤</span>
-    <span class="stage-pill">قۆناغی ٥</span>
+    <span class="stage-pill active" id="pill1">قۆناغی ١</span>
+    <span class="stage-pill" id="pill2">قۆناغی ٢</span>
+    <span class="stage-pill" id="pill3">قۆناغی ٣</span>
+    <span class="stage-pill" id="pill4">قۆناغی ٤</span>
   </div>
   <div class="stats-bar">
     <div class="stat-box">خاڵ: <span id="scoreDisplay">0</span></div>
     <div class="stat-box">کاتی پرسیار: <span id="qTimerDisplay">00:00</span></div>
     <div class="stat-box">کاتی گشتی: <span id="totalTimerDisplay">00:00</span></div>
     <div class="stat-box err">هەڵەکان: <span id="mistakesDisplay">0</span></div>
-    <button class="rank-btn" onclick="openRankModal()" title="ڕیزبەندی">🏆 ڕیزبەندی</button>
+    <button class="notebook-btn" onclick="openNotebookModal()">📓 دەفتەر</button>
+    <button class="rank-btn" onclick="openRankModal()">🏆 ڕیزبەندی</button>
+    <button class="reset-btn" onclick="openResetModal()">🔒 ڕیسێت</button>
     <button class="sound-btn" id="soundToggleBtn" onclick="toggleSound()">🔊 دەنگ چالاکە</button>
   </div>
 </div>
 
 <div class="top-rank-bar" id="topRankBar">
-  <button class="rank-btn" onclick="openRankModal()" title="ڕیزبەندی">🏆 ڕیزبەندی</button>
+  <button class="rank-btn" onclick="openRankModal()">🏆 ڕیزبەندی</button>
+  <button class="reset-btn" onclick="openResetModal()">🔒 ڕیسێت</button>
 </div>
-
-<div class="modal-backdrop hidden" id="rankModal" onclick="closeRankModal(event)">
+<div class="modal-backdrop hidden" id="rankModal" onclick="closeModalOnBackdrop(event, 'rankModal')">
   <div class="modal-box" onclick="event.stopPropagation()">
     <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
-      <h3 style="margin:0;">🏆 ڕیزبەندی لێکۆڵەران</h3>
-      <button class="rank-btn" onclick="closeRankModal()">✕</button>
+      <h3 style="margin:0;">🏆 ڕیزبەندی توێژەرانی ئەدەبی</h3>
+      <button class="rank-btn" onclick="closeModal('rankModal')">✕</button>
+    </div>
+    <div class="rank-tabs">
+      <button class="rank-tab-btn active" id="rankTab1" onclick="selectRankStage(1)">قۆناغی یەکەم</button>
+      <button class="rank-tab-btn" id="rankTab2" onclick="selectRankStage(2)">قۆناغی دووەم</button>
     </div>
     <div id="rankListContainer"></div>
+  </div>
+</div>
+
+<div class="modal-backdrop hidden" id="notebookModal" onclick="closeModalOnBackdrop(event, 'notebookModal')">
+  <div class="modal-box" onclick="event.stopPropagation()">
+    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
+      <h3 style="margin:0;">📓 دەفتەری توێژەری ئەدەبی</h3>
+      <button class="rank-btn" onclick="closeModal('notebookModal')">✕</button>
+    </div>
+    <div id="persistentNotebookContent" class="notebook" style="margin-top:0;"></div>
+  </div>
+</div>
+<div class="modal-backdrop hidden" id="resetModal" onclick="closeModalOnBackdrop(event, 'resetModal')">
+  <div class="modal-box" onclick="event.stopPropagation()">
+    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
+      <h3 style="margin:0;">🔒 ڕیسێتی یاری (تایبەت بە مامۆستا)</h3>
+      <button class="rank-btn" onclick="closeModal('resetModal')">✕</button>
+    </div>
+    <p>کۆدی مامۆستا بنووسە بۆ ڕیسێتکردنەوەی یاری و تۆمارەکان:</p>
+    <input type="text" id="teacherCodeInput" placeholder="کۆدی مامۆستا بنووسە...">
+    <button class="btn" onclick="confirmTeacherReset()">جێبەجێکردنی ڕیسێت</button>
+    <div id="resetFeedback" class="feedback hidden"></div>
   </div>
 </div>
 
 <div class="container">
   <div class="card" id="introScreen">
     <h1>قۆناغی یەکەم: دۆسییەی خانووە کۆنەکە</h1>
-    <p>بەخێربێیت بۆ بەشی لێکۆڵینەوە نهێنییەکان. تکایە ناوی خۆت وەک لێکۆڵەر بنووسە:</p>
-    <label for="detectiveNameInput"><strong>ناوی لێکۆڵەر:</strong></label>
-    <input type="text" id="detectiveNameInput" placeholder="ناوی لێکۆڵەر بنووسە...">
+    <p>هەموو نووسینەکان دەبێت بە <strong>کوردی</strong> بنووسرێن. تکایە ناوی سیانیت بنووسە، پاشان نازناوت وەک توێژەری ئەدەبی و ڕەگەزەکەت هەڵبژێرە:</p>
+    <label for="fullNameInput"><strong>ناوی سیانی (بە کوردی — سێ وشە):</strong></label>
+    <input type="text" id="fullNameInput" placeholder="بۆ نموونە: ئارام کەریم عەلی">
+    <label for="detectiveNameInput"><strong>ناوت وەک توێژەری ئەدەبی (نیکنەیم — بە کوردی):</strong></label>
+    <input type="text" id="detectiveNameInput" placeholder="ناوت وەک توێژەری ئەدەبی بنووسە...">
+    <label for="genderSelect"><strong>ڕەگەز:</strong></label>
+    <select id="genderSelect">
+      <option value="">-- هەڵبژێرە --</option>
+      <option value="نێر">نێر (بەڕێز)</option>
+      <option value="مێ">مێ (خاتوون)</option>
+    </select>
     <button class="btn" onclick="submitName()">چوونە ژوورەوە و بینینی قۆناغەکان</button>
+    <div id="introFeedback" class="feedback hidden"></div>
   </div>
   <div class="card hidden" id="stagesMenu">
-    <h2>نەخشەی قۆناغەکانی لێکۆڵینەوە — لێکۆڵەر <span class="det-name"></span></h2>
-    <p>تەنها <strong>قۆناغی یەک</strong> کراوەیە؛ قۆناغەکانی تر بەم زووانە دەکرێنەوە.</p>
+    <h2>نەخشەی قۆناغەکانی لێکۆڵینەوە — <span class="title-prefix"></span> <span class="det-name"></span></h2>
+    <p>تەنها <strong>قۆناغی یەک</strong> کراوەیە؛ دوای تەواوکردنی قۆناغی یەک، <strong>قۆناغی دوو</strong> دەکرێتەوە.</p>
     <div class="stages-grid">
-      <div class="stage-card open">
-        <strong>قۆناغی یەک</strong>
-        <div>دۆسییەی خانووە کۆنەکە</div>
-        <span class="stage-badge">کراوەیە</span>
-      </div>
-      <div class="stage-card locked">
-        <strong>قۆناغی دوو</strong>
-        <div>پاشماوەی نهێنی</div>
-        <span class="stage-badge">بەم زووانە دێ</span>
-      </div>
-      <div class="stage-card locked">
-        <strong>قۆناغی سێ</strong>
-        <div>شوێنپێی کۆچ</div>
-        <span class="stage-badge">بەم زووانە دێ</span>
-      </div>
-      <div class="stage-card locked">
-        <strong>قۆناغی چوار</strong>
-        <div>پەڕەی ونبوو</div>
-        <span class="stage-badge">بەم زووانە دێ</span>
-      </div>
-      <div class="stage-card locked">
-        <strong>قۆناغی پێنج</strong>
-        <div>کۆتایی نهێنییەکە</div>
-        <span class="stage-badge">بەم زووانە دێ</span>
-      </div>
+      <div class="stage-card open"><strong>قۆناغی یەک</strong><div>دۆسییەی خانووە کۆنەکە</div><span class="stage-badge">کراوەیە</span></div>
+      <div class="stage-card locked" id="stage2Card"><strong>قۆناغی دوو</strong><div>پەڵەهەورەکانی بیرەوەری</div><span class="stage-badge" id="stage2Badge">قفڵە (دوای قۆناغی ١)</span></div>
+      <div class="stage-card locked"><strong>قۆناغی سێ</strong><div>قۆناغی سێ</div><span class="stage-badge">بەم زووانە دێت</span></div>
+      <div class="stage-card locked"><strong>قۆناغی چوار</strong><div>قۆناغی چوار</div><span class="stage-badge">بەم زووانە دێت</span></div>
     </div>
     <button class="btn" onclick="startStage1()">دەستپێکردنی قۆناغی یەک</button>
+    <button class="btn" id="enterStage2Btn" style="display:none;" onclick="startStage2()">چوونە ناو قۆناغی دوو</button>
   </div>
 
   <div class="card hidden" id="scene1">
@@ -376,7 +427,7 @@
     </div>
     <div id="part1_b" class="hidden">
       <p>دەرگای ئۆفیسەکەت بە هێواشی کرایەوە. یەکێک لە هاوکارەکانت بە دۆسییەیەکی قاوەیی و کۆنەوە هاتە ژوورەوە. بەبێ ئەوەی زۆر قسە بکات، دۆسییەکەی لەسەر مێزەکەت دانا.</p>
-      <div class="quote">«سڵاو لێکۆڵەر <span class="det-name"></span>، ئەمە دۆسییەکەی ئەمڕۆیە. بیستوومە خانووەکە لە شوێنێکی دوورەدەستە... بەهیوای بەختێکی باش!»</div>
+      <div class="quote">«سڵاو توێژەری ئەدەبی <span class="title-prefix"></span> <span class="det-name"></span>، ئەمە دۆسییەکەی ئەمڕۆیە. بیستوومە خانووەکە لە شوێنێکی دوورەدەستە... بەهیوای بەختێکی باش!»</div>
       <p>پێش ئەوەی بتوانی پرسیاری لێ بکەیت، بە هێواشی لە ژوورەکە چووە دەرەوە.</p>
       <button class="btn" onclick="showPart('part1_b','part1_c','paper')">بەردەوام بە</button>
     </div>
@@ -440,30 +491,24 @@
       <div id="lockFeedback" class="feedback hidden"></div>
     </div>
   </div>
-
   <div class="card hidden" id="scene4">
     <h2>پەڕە کۆنەکەی ناو سندوقەکە</h2>
     <p><strong>کلیک!</strong> قوفڵەکە کرایەوە. ناو سندوقەکە تەنها پەڕەیەکی کۆن بوو. پەڕەکەت بە وریایی هێنایە دەرەوە و کردتەوە. لەسەری شیعرێکی عەرەبی نووسرابوو:</p>
-    <div class="paper-box poem">
+    <div class="paper-box poem" id="poem1Box">
       السحب تركض في الفضاء الرحب ركض الخائفين<br>
-      والشمس تبدو خلفها صفراء <span class="poem-word" data-target="عاصبة الجبين" onclick="circleWord(this)">عاصبة الجبين</span><br>
-      والبحر <span class="poem-word" data-target="ساج" onclick="circleWord(this)">ساج</span> صامت فيه <span class="poem-word" data-target="خشوع" onclick="circleWord(this)">خشوع</span> <span class="poem-word" data-target="الزاهدين" onclick="circleWord(this)">الزاهدين</span><br>
+      والشمس تبدو خلفها صفراء <span class="poem-word" data-target="عاصبة الجبين" onclick="circleWord(this, 's1')">عاصبة الجبين</span><br>
+      والبحر <span class="poem-word" data-target="ساج" onclick="circleWord(this, 's1')">ساج</span> صامت فيه <span class="poem-word" data-target="خشوع" onclick="circleWord(this, 's1')">خشوع</span> <span class="poem-word" data-target="الزاهدين" onclick="circleWord(this, 's1')">الزاهدين</span><br>
       لكينما عليك باهيتتان في الأفق البعيد<br>
       سلمى بماذا تفكرين؟<br>
       سلمى بماذا تحلمين؟
     </div>
     <p>بۆ کۆکردنەوەی زانیاری هەنێ وشە هەیە ئەبێ واتاکەی بزانی؛ ئەو وشانە دیاری کە.</p>
-    <p id="circleHint"><strong>هەنگاو:</strong> خۆت کلیک لەسەر ئەو ٤ وشە دیاری بکە لەناو شیعرەکەدا تا بازنەی سووریان بۆ بکێشرێت و دەفتەرەکەت بکرێتەوە:</p>
-    <div id="circleFeedback" class="feedback hidden"></div>
-
-    <div id="vocabSection" class="hidden">
-      <div id="vocabQuizArea"></div>
-      <div class="notebook">
-        <strong>📓 دەفتەری لێکۆڵەر <span class="det-name"></span> (وشە تۆمارکراوەکان):</strong>
-        <ul id="notebookList"></ul>
-      </div>
+    <div id="circleFeedback_s1" class="feedback hidden"></div>
+    <div id="vocabSection_s1" class="hidden">
+      <div id="vocabQuizArea_s1"></div>
     </div>
   </div>
+
   <div class="card hidden" id="scene5">
     <h2>پرسیاری لێکۆڵینەوە — ٠١</h2>
     <div id="part5_a">
@@ -490,19 +535,87 @@
     <p style="font-size:1.3rem; font-weight:800; color:#fbbf24;">شوێنی داهاتوو: میسر 🇪🇬</p>
     <p>بەڵام... ئایا ئەو خێزانە بەڕاستی بۆچی لُبنان و ماڵەکەیان بەجێهێشت؟</p>
     <div class="paper-box" id="finalReport"></div>
+    <button class="btn" onclick="unlockAndGoStage2()">تەواوکردنی قۆناغی یەک و چوون بۆ قۆناغی دوو</button>
+  </div>
+
+  <div class="card hidden" id="s2_p1">
+    <h2>قۆناغی دووەم: پەڵەهەورەکانی بیرەوەری</h2>
+    <p>چەند ڕۆژێک بەسەر لێکۆڵینەوەی یەکەمدا تێپەڕی. لە ماوەی ئەو ڕۆژانەدا چەند جارێک سەیری وێنەی خێزانەکە و پەڕە شیعرییەکەت کردبووەوە، بەڵام هێشتا هیچ زانیارییەکی نوێت دەست نەکەوتبوو.</p>
+    <p>ئەو وشانەی لە شیعرەکەدا هەبوون، لەگەڵ وێنەی خێزانەکە و نووسینی پشتەوەی، هێشتا لە مێشکتدا دەسووڕانەوە. بەڵام ئێستا شوێنێکی نوێت لەبەردەم بوو: میسر.</p>
+    <button class="btn" onclick="showPart('s2_p1','s2_p2','transition')">بەردەوام بە</button>
+  </div>
+  <div class="card hidden" id="s2_p2">
+    <h3>گەیشتن بە ئەسکەندەریە و گوندەکە</h3>
+    <p>دوای گەشتێکی درێژ، گەیشتیتە ئەسکەندەریە. شارەکە پڕ لە جووڵە و دەنگی خەڵک بوو. لە دوورەوە دەنگی ئۆتۆمبێل و هاوارکردنی فرۆشیارەکان دەهات، بەڵام تۆ سەرنجت لەسەر ئامانجەکەت بوو.</p>
+    <div class="quote">«ئایا لە ناوچەکەتاندا گوندێک هەیە کە لە کۆنەوە خەڵکی لُبنانی تێیدا کۆبووبێتەوە و نیشتەجێ بووبێت؟»</div>
+    <p>یەکێکیان کەمێک بیرکردەوە و پاشان وتی: «بەڵێ، گوندێکی بچووک هەیە لە نزیکی ئەسکەندەریە. ئەگەر بەدوای شوێنێکی کۆن دەگەڕێیت، لەوانەیە لەوێ زانیاریت دەست بکەوێت.» سوپاسێکت کرد و بەڕێکەوتیت.</p>
+    <button class="btn" onclick="showPart('s2_p2','s2_p3','transition')">بەردەوام بە</button>
+  </div>
+
+  <div class="card hidden" id="s2_p3">
+    <h3>خانووەکەی لای دارخورماکە</h3>
+    <p>دوای ماوەیەک گەیشتیتە گوندەکە. شوێنێکی ئارام و سادە بوو؛ خانووەکان نزیک یەکتر بوون و دارخورماکان لە هەندێک شوێندا سێبەریان بەسەر ڕێگاکاندا دەکێشا.</p>
+    <p>لە چەند گوندنشینێکت پرسی. یەکێکیان بە دەستی ئاماژەی بۆ شوێنێک کرد و وتی: «ئەو ماڵەی لای دارخورماکە ماوەیەکی زۆرە چۆڵکراوە. هیچ کەسێکیش نایەوێت بیکڕێت، چونکە زۆر کۆن بووە و بەشێکی زۆری تێکچووە لەوانەیە ئەوە بێت.»</p>
+    <button class="btn" onclick="showPart('s2_p3','s2_p4','creak')">بەردەوام بە</button>
+  </div>
+
+  <div class="card hidden" id="s2_p4">
+    <h3>کردنەوەی دەرگا و ژووری میوان</h3>
+    <p>لەبەردەم دەرگاکە وەستایت. سێ جار پاڵت پێوەنا: جارێکی یەکەم... هیچ نەبوو. جارێکی دووەم... تەنها دەنگی دارە کۆنەکە هات. جارێکی سێیەم... <strong>قڕڕڕ...</strong> دەرگاکە بە هێواشی کرایەوە.</p>
+    <p>خانووەکە چوار ژووری هەبوو: چێشتخانەیەکی بچووک، دەستشۆرێک، ژوورێکی میوان و ژوورێکی نووستن. لە ژووری میوان چەکمەجەی سێیەمی مێزەکەت کرایەوە: <strong>تَق!</strong> کتێبێکی کۆنی تێدا بوو و مقطعێکی شیعری لەسەر بوو:</p>
+    <div class="paper-box poem">
+      أرأيت أحلام طفولة تختفي خلف <span class="poem-word" data-target="التخوم" onclick="circleWord(this, 's2')">التخوم</span>؟<br>
+      أم أبصرت عيناك <span class="poem-word" data-target="كهولة" onclick="circleWord(this, 's2')">كهولة</span> في الغيوم؟<br>
+      أم خفت أن يأتي الدجى ولا تأتي النجوم؟<br>
+      أنا لا أرى ما تلمحين من المشاهد إنما<br>
+      أظلالها في ناظريك<br>
+      تنم يا سلمى عليك
+    </div>
+    <p>بۆ کۆکردنەوەی زانیاری هەنێ وشە هەیە ئەبێ واتاکەی بزانی؛ ئەو وشانە دیاری کە.</p>
+    <div id="circleFeedback_s2" class="feedback hidden"></div>
+    <div id="vocabSection_s2" class="hidden">
+      <div id="vocabQuizArea_s2"></div>
+    </div>
+  </div>
+
+  <div class="card hidden" id="s2_p5">
+    <h3>پەڵەهەورەکانی بیرەوەری (دەفتەری توێژەری ئەدەبی)</h3>
+    <p>دەفتەرەکەت کردەوە و بەراوردی هەردوو شیعرەکەت کرد کە بە ناوی «سلمى» کۆتاییان دێت و لە دۆخی «تأمل»دایە. ئێستا پەیوەندیی نێوان وشەکان لە پەڵەهەورەکاندا ببەستەرەوە:</p>
+    <div id="cloudRoundArea"></div>
+    <div id="cloudFeedback" class="feedback hidden"></div>
+  </div>
+
+  <div class="card hidden" id="s2_p6">
+    <h3>بیرکردنەوە و هۆکاری تشاؤمی سلمى</h3>
+    <div id="thoughtBlanksArea"></div>
+    <div id="thoughtFeedback" class="feedback hidden"></div>
+  </div>
+
+  <div class="card hidden" id="s2_p7">
+    <h3>کۆتایی قۆناغی دووەم</h3>
+    <p>پێش ئەوەی بتوانیت هەموو ئەو بیرکردنەوانە لە دەفتەرەکەتدا تۆمار بکەیت، لەناکاو... <strong>قڕرررر!</strong> دەنگێکی زرمە لە شوێنێکی نزیکەوە هات. ماڵەکە چۆڵ بوو... ئەی ئەو دەنگە چی بوو؟</p>
+    <p>بە هێواشی دەفتەرەکەت داخست. چاوەڕێی قۆناغی داهاتوو بە...</p>
+    <div class="paper-box" id="stage2SummaryBox"></div>
   </div>
 </div>
-
 <script>
-  let detectiveName = "لێکۆڵەر";
+  const SUPABASE_URL = "https://efgueganwiehnnwjsmys.supabase.co/rest/v1/";
+  const SUPABASE_ANON_KEY = "sb_publishable_TjB3ENNdK2lqYp4VFuPEmQ_0JMaM6_s";
+
+  let fullName = "";
+  let detectiveName = "توێژەری ئەدەبی";
+  let genderTitle = "بەڕێز";
+  let currentStage = 1;
   let score = 0;
   let mistakes = 0;
   let totalSeconds = 0;
   let questionSeconds = 0;
   let mainInterval = null;
-  let currentVocabIdx = 0;
+  let stage1Completed = false;
   let soundEnabled = true;
-  let rankings = [];
+  let activeRankStage = 1;
+  let rankingsStage1 = [];
+  let rankingsStage2 = [];
 
   const SFX_URLS = {
     button: "sfx/button.mp3",
@@ -525,55 +638,41 @@
     audioPool[key] = a;
   });
 
-  const targetWords = ["عاصبة الجبين", "ساج", "خشوع", "الزاهدين"];
-  let circledWords = new Set();
+  const notebookData = {
+    poems: [],
+    words: [],
+    links: []
+  };
 
-  const vocabQuestions = [
-    {
-      word: "عاصبة الجبين",
-      options: [
-        { key: "ا", text: "ا- ساکن" },
-        { key: "ب", text: "ب- الحدود" },
-        { key: "ج", text: "ج- ما بعد الشباب و قبل الشيخوخة" },
-        { key: "د", text: "د- مشدودة الجبين بمنديل" }
-      ],
-      correct: "د",
-      meaning: "مشدودة الجبين بمنديل"
-    },
-    {
-      word: "ساج",
-      options: [
-        { key: "ا", text: "ا- شدة الظلام" },
-        { key: "ب", text: "ب- التخوم" },
-        { key: "ج", text: "ج- ساكن" },
-        { key: "د", text: "د- الدجى" }
-      ],
-      correct: "ج",
-      meaning: "ساكن"
-    },
-    {
-      word: "خشوع",
-      options: [
-        { key: "ا", text: "ا- هو الذي يصلي من كل قلبه" },
-        { key: "ب", text: "ب- هو غير راغب في الملاذات هذه الدنيا" },
-        { key: "ج", text: "ج- تأفل" },
-        { key: "د", text: "د- الكهولة" }
-      ],
-      correct: "ا",
-      meaning: "هو الذي يصلي من كل قلبه"
-    },
-    {
-      word: "الزاهدين",
-      options: [
-        { key: "ا", text: "ا- مشدودة الجبين بمنديل" },
-        { key: "ب", text: "ب- هو الذي يصلي من كل قلبه" },
-        { key: "ج", text: "ج- هو غير راغب في الملاذات هذه الدنيا" },
-        { key: "د", text: "د- بعد الشباب و قبل الشيخوخة" }
-      ],
-      correct: "ج",
-      meaning: "هو غير راغب في الملاذات هذه الدنيا"
-    }
+  const s1TargetWords = ["عاصبة الجبين", "ساج", "خشوع", "الزاهدين"];
+  const s2TargetWords = ["كهولة", "التخوم"];
+  let circledS1 = new Set();
+  let circledS2 = new Set();
+  let vocabIdxS1 = 0;
+  let vocabIdxS2 = 0;
+
+  const vocabS1 = [
+    { word: "عاصبة الجبين", options: [{k:"ا",t:"ا- ساکن"},{k:"ب",t:"ب- الحدود"},{k:"ج",t:"ج- ما بعد الشباب و قبل الشيخوخة"},{k:"د",t:"د- مشدودة الجبين بمنديل"}], correct: "د", meaning: "مشدودة الجبين بمنديل" },
+    { word: "ساج", options: [{k:"ا",t:"ا- شدة الظلام"},{k:"ب",t:"ب- التخوم"},{k:"ج",t:"ج- ساكن"},{k:"د",t:"د- الدجى"}], correct: "ج", meaning: "ساكن" },
+    { word: "خشوع", options: [{k:"ا",t:"ا- هو الذي يصلي من كل قلبه"},{k:"ب",t:"ب- هو غير راغب في الملاذات هذه الدنيا"},{k:"ج",t:"ج- تأفل"},{k:"د",t:"د- الكهولة"}], correct: "ا", meaning: "هو الذي يصلي من كل قلبه" },
+    { word: "الزاهدين", options: [{k:"ا",t:"ا- مشدودة الجبين بمنديل"},{k:"ب",t:"ب- هو الذي يصلي من كل قلبه"},{k:"ج",t:"ج- هو غير راغب في الملاذات هذه الدنيا"},{k:"د",t:"د- بعد الشباب و قبل الشيخوخة"}], correct: "ج", meaning: "هو غير راغب في الملاذات هذه الدنيا" }
   ];
+
+  const vocabS2 = [
+    { word: "كهولة", options: [{k:"ا",t:"ا- تغيب"},{k:"ب",t:"ب- الدجى"},{k:"ج",t:"ج- الزاهد"},{k:"د",t:"د- ما بعد شباب و قبل شيخوخة"}], correct: "د", meaning: "ما بعد شباب و قبل شيخوخة" },
+    { word: "التخوم", options: [{k:"ا",t:"ا- ساكن"},{k:"ب",t:"ب- الحدود"},{k:"ج",t:"ج- تأفل"},{k:"د",t:"د- الخاشع"}], correct: "ب", meaning: "الحدود" }
+  ];
+
+  const cloudRounds = [
+    { left: "النظر", rightOptions: ["بفعل", "بصمت", "تأمل"], answer: "بصمت", record: "النظر بصمت" },
+    { left: "حيرة", rightOptions: ["الحلم", "الأفق القريب", "الأفق البعيد"], answer: "الأفق البعيد", record: "حيرة الأفق البعيد" },
+    { left: "الحلم", rightOptions: ["والتفكير", "وتأفل", "والتخوم"], answer: "والتفكير", record: "الحلم والتفكير" }
+  ];
+  let cloudIdx = 0;
+  let selectedRightCloud = "";
+  function isKurdishText(str) {
+    return /^[\u0600-\u06FF\s]+$/.test(str.trim());
+  }
 
   function toggleSound() {
     soundEnabled = !soundEnabled;
@@ -595,61 +694,184 @@
     return `${m}:${s}`;
   }
 
-  function openRankModal() {
-    playSFX('button');
-    const list = [...rankings].sort((a, b) => (b.score - a.score) || (a.time - b.time));
-    const container = document.getElementById('rankListContainer');
-    if (list.length === 0) {
-      container.innerHTML = `<p style="color:#9ca3af; margin:0;">هێشتا هیچ تەلەبەیەک تاقیکردنەوەکەی تەواو نەکردووە.</p>`;
-    } else {
-      container.innerHTML = list.map((item, i) => {
-        let medal = `#${i + 1}`;
-        let cls = '';
-        if (i === 0) { medal = '🥇 #1'; cls = 'gold'; }
-        else if (i === 1) { medal = '🥈 #2'; cls = 'silver'; }
-        else if (i === 2) { medal = '🥉 #3'; cls = 'bronze'; }
-        return `<div class="rank-row ${cls}">
-          <span>${medal} — ${item.name}</span>
-          <span>${item.score} خاڵ | ${formatTime(item.time)}</span>
-        </div>`;
-      }).join('');
-    }
-    document.getElementById('rankModal').classList.remove('hidden');
+  function persistLocalRankings() {
+    localStorage.setItem("literary_rank_s1", JSON.stringify(rankingsStage1));
+    localStorage.setItem("literary_rank_s2", JSON.stringify(rankingsStage2));
   }
 
-  function closeRankModal(e) {
-    if (e && e.target !== e.currentTarget) return;
-    document.getElementById('rankModal').classList.add('hidden');
+  function loadLocalRankings() {
+    try {
+      const r1 = JSON.parse(localStorage.getItem("literary_rank_s1") || "[]");
+      const r2 = JSON.parse(localStorage.getItem("literary_rank_s2") || "[]");
+      if (Array.isArray(r1)) rankingsStage1 = r1;
+      if (Array.isArray(r2)) rankingsStage2 = r2;
+    } catch (_) {}
   }
 
-  function updateHUD() {
-    document.getElementById('scoreDisplay').textContent = score;
-    document.getElementById('mistakesDisplay').textContent = mistakes;
-    document.getElementById('qTimerDisplay').textContent = formatTime(questionSeconds);
-    document.getElementById('totalTimerDisplay').textContent = formatTime(totalSeconds);
+  async function fetchCloudRankings() {
+    loadLocalRankings();
+    if (!SUPABASE_URL.startsWith("http")) return;
+    try {
+      const res = await fetch(`${SUPABASE_URL}/rest/v1/rankings?select=full_name,nickname,gender,stage,score,time_sec&order=score.desc,time_sec.asc`, {
+        headers: { apikey: SUPABASE_ANON_KEY, Authorization: `Bearer ${SUPABASE_ANON_KEY}` }
+      });
+      if (res.ok) {
+        const rows = await res.json();
+        if (rows.length > 0 || (rankingsStage1.length === 0 && rankingsStage2.length === 0)) {
+          rankingsStage1 = rows.filter(r => Number(r.stage) === 1);
+          rankingsStage2 = rows.filter(r => Number(r.stage) === 2);
+          persistLocalRankings();
+        }
+      }
+    } catch (_) {}
   }
 
-  function submitName() {
-    const input = document.getElementById('detectiveNameInput').value.trim();
-    if (!input) { alert("تکایە ناوی لێکۆڵەر بنووسە!"); return; }
-    detectiveName = input;
+  async function findAccountByFullName(name3) {
+    try {
+      const localAccounts = JSON.parse(localStorage.getItem("literary_accounts_list") || "[]");
+      const foundLocal = localAccounts.find(a => a.full_name === name3);
+      if (foundLocal) return foundLocal;
+    } catch (_) {}
+    if (!SUPABASE_URL.startsWith("http")) return null;
+    try {
+      const res = await fetch(`${SUPABASE_URL}/rest/v1/accounts?full_name=eq.${encodeURIComponent(name3)}&select=*`, {
+        headers: { apikey: SUPABASE_ANON_KEY, Authorization: `Bearer ${SUPABASE_ANON_KEY}` }
+      });
+      if (res.ok) {
+        const rows = await res.json();
+        return rows.length > 0 ? rows[0] : null;
+      }
+    } catch (_) {}
+    return null;
+  }
+
+  async function createAccountInCloud(acc) {
+    try {
+      const list = JSON.parse(localStorage.getItem("literary_accounts_list") || "[]");
+      if (!list.some(item => item.full_name === acc.full_name)) {
+        list.push(acc);
+        localStorage.setItem("literary_accounts_list", JSON.stringify(list));
+      }
+    } catch (_) {}
+    if (!SUPABASE_URL.startsWith("http")) return;
+    try {
+      await fetch(`${SUPABASE_URL}/rest/v1/accounts`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json", apikey: SUPABASE_ANON_KEY, Authorization: `Bearer ${SUPABASE_ANON_KEY}` },
+        body: JSON.stringify(acc)
+      });
+    } catch (_) {}
+  }
+
+  function hasAlreadyRankedStage(stageNum) {
+    const arr = stageNum === 1 ? rankingsStage1 : rankingsStage2;
+    return arr.some(item => item.full_name === fullName);
+  }
+
+  async function saveStageResultToCloud(stageNum) {
+    if (hasAlreadyRankedStage(stageNum)) return false;
+    const entry = { full_name: fullName, nickname: detectiveName, gender: genderTitle, stage: stageNum, score: score, time_sec: totalSeconds };
+    if (stageNum === 1) rankingsStage1.push(entry);
+    else rankingsStage2.push(entry);
+    persistLocalRankings();
+    if (!SUPABASE_URL.startsWith("http")) return true;
+    try {
+      await fetch(`${SUPABASE_URL}/rest/v1/rankings`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json", apikey: SUPABASE_ANON_KEY, Authorization: `Bearer ${SUPABASE_ANON_KEY}` },
+        body: JSON.stringify(entry)
+      });
+    } catch (_) {}
+    return true;
+  }
+
+  function applyIdentityAndOpenMenu(fName, nick, titleStr) {
+    fullName = fName;
+    detectiveName = nick;
+    genderTitle = titleStr;
     document.querySelectorAll('.det-name').forEach(el => el.textContent = detectiveName);
-    playSFX('button');
+    document.querySelectorAll('.title-prefix').forEach(el => el.textContent = genderTitle);
     document.getElementById('introScreen').classList.add('hidden');
     document.getElementById('stagesMenu').classList.remove('hidden');
   }
 
+  async function submitName() {
+    const fName = document.getElementById('fullNameInput').value.trim();
+    const nick = document.getElementById('detectiveNameInput').value.trim();
+    const gender = document.getElementById('genderSelect').value;
+    const fb = document.getElementById('introFeedback');
+    fb.classList.remove('hidden', 'ok', 'err');
+
+    if (!isKurdishText(fName)) {
+      fb.classList.add('err');
+      fb.textContent = "تکایە ناوی سیانی بە کوردی بنووسە!";
+      return;
+    }
+    const parts = fName.split(/\s+/).filter(Boolean);
+    if (parts.length !== 3) {
+      fb.classList.add('err');
+      fb.textContent = "مەرجە ناوی سیانی سێ وشە بێت!";
+      return;
+    }
+
+    const existingAcc = await findAccountByFullName(fName);
+    if (existingAcc) {
+      localStorage.setItem("literary_account", JSON.stringify(existingAcc));
+      playSFX('button');
+      applyIdentityAndOpenMenu(existingAcc.full_name, existingAcc.nickname, existingAcc.gender);
+      return;
+    }
+
+    if (!isKurdishText(nick)) {
+      fb.classList.add('err');
+      fb.textContent = "تکایە ناوت وەک توێژەری ئەدەبی بە کوردی بنووسە!";
+      return;
+    }
+    if (!gender) {
+      fb.classList.add('err');
+      fb.textContent = "تکایە ڕەگەز (نێر یان مێ) هەڵبژێرە!";
+      return;
+    }
+
+    const titleStr = gender === "مێ" ? "خاتوون" : "بەڕێز";
+    const newAcc = { full_name: fName, nickname: nick, gender: titleStr };
+    localStorage.setItem("literary_account", JSON.stringify(newAcc));
+    await createAccountInCloud(newAcc);
+    playSFX('button');
+    applyIdentityAndOpenMenu(fName, nick, titleStr);
+  }
   function startStage1() {
+    currentStage = 1;
+    totalSeconds = 0;
+    questionSeconds = 0;
+    updateHUD();
     playSFX('transition');
     document.getElementById('topRankBar').classList.add('hidden');
     document.getElementById('stagesMenu').classList.add('hidden');
     document.getElementById('hud').classList.remove('hidden');
     document.getElementById('scene1').classList.remove('hidden');
-    mainInterval = setInterval(() => {
-      totalSeconds++;
-      questionSeconds++;
-      updateHUD();
-    }, 1000);
+    if (mainInterval) clearInterval(mainInterval);
+    mainInterval = setInterval(() => { totalSeconds++; questionSeconds++; updateHUD(); }, 1000);
+  }
+
+  function unlockAndGoStage2() {
+    stage1Completed = true;
+    document.getElementById('stage2Card').classList.remove('locked');
+    document.getElementById('stage2Card').classList.add('open');
+    document.getElementById('stage2Badge').textContent = "کراوەیە";
+    document.getElementById('enterStage2Btn').style.display = "inline-block";
+    startStage2();
+  }
+
+  function startStage2() {
+    if (!stage1Completed) return;
+    currentStage = 2;
+    totalSeconds = 0;
+    questionSeconds = 0;
+    updateHUD();
+    document.getElementById('pill1').classList.remove('active');
+    document.getElementById('pill2').classList.add('active');
+    goScene('scene6', 's2_p1', true, 'transition');
   }
 
   function showPart(hideId, showId, sfx = 'button') {
@@ -663,6 +885,14 @@
     playSFX(sfx);
     document.getElementById(fromId).classList.add('hidden');
     document.getElementById(toId).classList.remove('hidden');
+    if (toId === 'scene4') {
+      const p1 = "السحب تركض في الفضاء الرحب ركض الخائفين<br>والشمس تبدو خلفها صفراء عاصبة الجبين<br>والبحر ساج صامت فيه خشوع الزاهدين<br>لكينما عليك باهيتتان في الأفق البعيد<br>سلمى بماذا تفكرين؟<br>سلمى بماذا تحلمين؟";
+      if (!notebookData.poems.includes(p1)) notebookData.poems.push(p1);
+    }
+    if (toId === 's2_p4') {
+      const p2 = "أرأيت أحلام طفولة تختفي خلف التخوم؟<br>أم أبصرت عيناك أشباح الكهولة في الغيوم؟<br>أم خفت أن يأتي الدجى ولا تأتي النجوم؟<br>أنا لا أرى ما تلمحين من المشاهد إنما<br>أظلالها في ناظريك<br>تنم يا سلمى عليك";
+      if (!notebookData.poems.includes(p2)) notebookData.poems.push(p2);
+    }
     if (resetQTimer) questionSeconds = 0;
     updateHUD();
     window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -683,14 +913,10 @@
 
   function penalizeWrong() {
     mistakes++;
-    score -= 2;
-    let extraNote = "";
-    if (mistakes === 3) {
-      score -= 4;
-      extraNote = " (بەهۆی گەیشتن بە ٣ هەڵە، ٤ خاڵی دیکەش شکا!)";
-    }
+    const loss = mistakes === 1 ? 2 : (mistakes === 2 ? 3 : 4);
+    score -= loss;
     updateHUD();
-    return extraNote;
+    return ` (-${loss} خاڵ)`;
   }
 
   function checkLock() {
@@ -702,89 +928,95 @@
       playSFX('unlock');
       const pts = awardCorrect();
       fb.classList.add('ok');
-      fb.textContent = `ئافەرین لێکۆڵەر ${detectiveName}! کۆدەکە (١٨٩٠) ڕاستە. (+${pts} خاڵ)`;
-      setTimeout(() => {
-        goScene('scene3', 'scene4', true, 'paper');
-      }, 1200);
+      fb.textContent = `ئافەرین ${genderTitle} ${detectiveName}! کۆدەکە (١٨٩٠) ڕاستە. (+${pts} خاڵ)`;
+      setTimeout(() => goScene('scene3', 'scene4', true, 'paper'), 1100);
     } else {
       playSFX('incorrect');
-      const extra = penalizeWrong();
+      const lossTxt = penalizeWrong();
       fb.classList.add('err');
-      fb.textContent = `کۆدەکە هەڵەیە! (١٩٠١ - ١١ = ؟) -٢ خاڵ${extra}`;
+      fb.textContent = `کۆدەکە هەڵەیە! دووبارە هەوڵبدەرەوە${lossTxt}`;
     }
   }
 
-  function circleWord(el) {
+  function circleWord(el, stage) {
     const word = el.getAttribute('data-target');
-    const fb = document.getElementById('circleFeedback');
+    const targets = stage === 's1' ? s1TargetWords : s2TargetWords;
+    const set = stage === 's1' ? circledS1 : circledS2;
+    const fb = document.getElementById(`circleFeedback_${stage}`);
     fb.classList.remove('hidden', 'ok', 'err');
 
-    if (targetWords.includes(word)) {
-      if (!circledWords.has(word)) {
-        playSFX('write');
-        el.classList.add('red-circle');
-        circledWords.add(word);
-      }
-      if (circledWords.size === targetWords.length) {
+    if (targets.includes(word)) {
+      playSFX('write');
+      el.classList.add('red-circle');
+      set.add(word);
+      if (set.size === targets.length) {
         playSFX('paper');
         fb.classList.add('ok');
-        fb.textContent = "هەر چوار وشەکەت بە بازنەی سوور دیاری کرد! ئێستا دەفتەرەکەت و پرسیارەکانی کرانەوە.";
-        document.getElementById('vocabSection').classList.remove('hidden');
-        renderVocabQuestion();
+        fb.textContent = "هەموو وشەکان بە بازنەی سوور دیاری کران! پرسیارەکانی واتا کرانەوە.";
+        document.getElementById(`vocabSection_${stage}`).classList.remove('hidden');
+        if (stage === 's1') renderVocab('s1');
+        else renderVocab('s2');
       } else {
         fb.classList.add('ok');
-        fb.textContent = `بازنەی سوور کێشرا (${circledWords.size} لە ${targetWords.length} وشە).`;
+        fb.textContent = `دیاری کرا (${set.size} لە ${targets.length}).`;
       }
     } else {
       playSFX('incorrect');
-      const extra = penalizeWrong();
+      const lossTxt = penalizeWrong();
       fb.classList.add('err');
-      fb.textContent = `ئەم وشەیە لە وشە دیاریکراوەکان نییە! -٢ خاڵ${extra}`;
+      fb.textContent = `ئەم وشەیە لە وشە دیاریکراوەکان نییە!${lossTxt}`;
     }
   }
 
-  function renderVocabQuestion() {
-    const area = document.getElementById('vocabQuizArea');
-    if (currentVocabIdx >= vocabQuestions.length) {
-      area.innerHTML = `<div class="feedback ok">هەموو وشەکان لەسەر دەفتەرەکەت تۆمار کران!</div>
-        <button class="btn" onclick="goScene('scene4','scene5', true, 'transition')">بەردەوامبوون بەرەو پرسیاری کۆتایی</button>`;
+  function renderVocab(stage) {
+    const list = stage === 's1' ? vocabS1 : vocabS2;
+    const idx = stage === 's1' ? vocabIdxS1 : vocabIdxS2;
+    const area = document.getElementById(`vocabQuizArea_${stage}`);
+    if (idx >= list.length) {
+      if (stage === 's1') {
+        area.innerHTML = `<div class="feedback ok">هەموو وشەکانی قۆناغی یەک لە دەفتەر تۆمار کران!</div>
+          <button class="btn" onclick="goScene('scene4','scene5', true, 'transition')">بەردەوامبوون</button>`;
+      } else {
+        area.innerHTML = `<div class="feedback ok">وشەکانی قۆناغی دوو لەگەڵ قۆناغی یەک لە دەفتەر تۆمار کران!</div>
+          <button class="btn" onclick="initCloudRounds()">کردنەوەی پەڵەهەورەکانی بیرەوەری</button>`;
+      }
       return;
     }
-    const q = vocabQuestions[currentVocabIdx];
-    let html = `<h3>وشەی (${currentVocabIdx + 1} لە 4): <span class="red-circle">${q.word}</span></h3>`;
-    q.options.forEach(opt => {
-      html += `<button class="option-btn" onclick="answerVocab('${opt.key}', this)">${opt.text}</button>`;
+    const q = list[idx];
+    let html = `<h3>وشەی: <span class="red-circle">${q.word}</span></h3>`;
+    q.options.forEach(o => {
+      html += `<button class="option-btn" onclick="answerVocab('${stage}','${o.k}', this)">${o.t}</button>`;
     });
-    html += `<div id="vocabFb" class="feedback hidden"></div>`;
+    html += `<div id="vocabFb_${stage}" class="feedback hidden"></div>`;
     area.innerHTML = html;
   }
 
-  function answerVocab(choice, btn) {
+  function answerVocab(stage, choice, btn) {
     playSFX('select');
-    const q = vocabQuestions[currentVocabIdx];
-    const fb = document.getElementById('vocabFb');
+    const list = stage === 's1' ? vocabS1 : vocabS2;
+    const idx = stage === 's1' ? vocabIdxS1 : vocabIdxS2;
+    const q = list[idx];
+    const fb = document.getElementById(`vocabFb_${stage}`);
     fb.classList.remove('hidden', 'ok', 'err');
     if (choice === q.correct) {
       playSFX('correct');
       btn.classList.add('correct');
       const pts = awardCorrect();
-      const li = document.createElement('li');
-      li.innerHTML = `<strong>${q.word}:</strong> ${q.meaning}`;
-      document.getElementById('notebookList').appendChild(li);
+      notebookData.words.push(`${q.word}: ${q.meaning}`);
+      if (stage === 's1') vocabIdxS1++;
+      else vocabIdxS2++;
       fb.classList.add('ok');
-      fb.textContent = `ڕاستە! وشەکە لە دەفتەرەکەتدا نووسرایەوە. (+${pts} خاڵ)`;
-      currentVocabIdx++;
-      setTimeout(renderVocabQuestion, 1000);
+      fb.textContent = `ڕاستە! لە دەفتەر تۆمار کرا. (+${pts} خاڵ)`;
+      setTimeout(() => renderVocab(stage), 900);
     } else {
       playSFX('incorrect');
       btn.classList.add('wrong');
-      const extra = penalizeWrong();
+      const lossTxt = penalizeWrong();
       fb.classList.add('err');
-      fb.textContent = `هەڵەیە! دووبارە هەوڵبدەرەوە. -٢ خاڵ${extra}`;
+      fb.textContent = `هەڵەیە! دووبارە هەڵبژێرە${lossTxt}`;
     }
   }
-
-  function checkFinalCountry(choice, btn) {
+  async function checkFinalCountry(choice, btn) {
     playSFX('select');
     const fb = document.getElementById('finalFeedback');
     fb.classList.remove('hidden', 'ok', 'err');
@@ -792,36 +1024,264 @@
       playSFX('correct');
       btn.classList.add('correct');
       const pts = awardCorrect();
-      clearInterval(mainInterval);
-      let timePenaltyText = "نەخێر (کەمتر لە ٣ خولەک تەواوت کرد)";
+      let timePenaltyText = "نەخێر (کەمتر لە ٣ خولەک)";
       if (totalSeconds > 180) {
         score -= 2;
-        timePenaltyText = "بەڵێ (-٢ خاڵ بەهۆی تێپەڕبوونی ٣ خولەک)";
+        timePenaltyText = "بەڵێ (-٢ خاڵ)";
       }
       updateHUD();
-      const existingIdx = rankings.findIndex(r => r.name === detectiveName);
-      const entry = { name: detectiveName, score: score, time: totalSeconds };
-      if (existingIdx >= 0) rankings[existingIdx] = entry;
-      else rankings.push(entry);
-
+      const added = await saveStageResultToCloud(1);
+      const rankNote = added ? "تۆمار کرا لە ڕانکینگ" : "پێشتر یەکەم جار تۆمار کراوە (دووبارە ناچێتە ڕانکینگ)";
       fb.classList.add('ok');
       fb.textContent = `وەڵامی ڕاستە: مصر (+${pts} خاڵ)`;
       document.getElementById('finalReport').innerHTML = `
-        <strong>ئەنجامی کۆتایی قۆناغی یەکەم — لێکۆڵەر ${detectiveName}:</strong><br>
+        <strong>ئەنجامی قۆناغی یەکەم — ${genderTitle} ${detectiveName}:</strong><br>
         • کاتی گشتی: <strong>${formatTime(totalSeconds)}</strong><br>
-        • کۆی هەڵەکان: <strong>${mistakes}</strong><br>
-        • سزای تێپەڕبوونی ٣ خولەک: <strong>${timePenaltyText}</strong><br>
-        • کۆی خاڵی کۆتایی: <strong>${score} خاڵ</strong>
+        • هەڵەکان: <strong>${mistakes}</strong><br>
+        • سزای ٣ خولەک: <strong>${timePenaltyText}</strong><br>
+        • کۆی خاڵ: <strong>${score} خاڵ</strong><br>
+        • دۆخی ڕانکینگ: <strong>${rankNote}</strong>
       `;
-      setTimeout(() => goScene('scene5', 'scene6', false, 'transition'), 1200);
+      setTimeout(() => goScene('scene5', 'scene6', false, 'transition'), 1000);
     } else {
       playSFX('incorrect');
       btn.classList.add('wrong');
-      const extra = penalizeWrong();
+      const lossTxt = penalizeWrong();
       fb.classList.add('err');
-      fb.textContent = `هەڵەیە! سەیری نەخشەی دەوروبەری لُبنان بکە. -٢ خاڵ${extra}`;
+      fb.textContent = `هەڵەیە! دووبارە هەوڵبدەرەوە${lossTxt}`;
     }
   }
+
+  function initCloudRounds() {
+    cloudIdx = 0;
+    selectedRightCloud = "";
+    goScene('s2_p4', 's2_p5', true, 'paper');
+    renderCloudRound();
+  }
+
+  function renderCloudRound() {
+    const area = document.getElementById('cloudRoundArea');
+    if (cloudIdx >= cloudRounds.length) {
+      area.innerHTML = `<div class="feedback ok">هەموو پەیوەندییەکانی پەڵەهەور لە دەفتەر تۆمار کران!</div>
+        <button class="btn" onclick="startThoughtBlanks()">بەردەوامبوون بۆ بیرکردنەوەی چێشتخانە</button>`;
+      return;
+    }
+    const r = cloudRounds[cloudIdx];
+    selectedRightCloud = "";
+    area.innerHTML = `
+      <p>پەڵەهەوری <strong>${r.left}</strong> ببەستەرەوە بە وشەی گونجاو:</p>
+      <div class="cloud-grid">
+        <div class="cloud-node selected">☁️ ${r.left}</div>
+        ${r.rightOptions.map(opt => `<div class="cloud-node" onclick="pickRightCloud('${opt}', this)">☁️ ${opt}</div>`).join('')}
+      </div>
+      <button class="btn" onclick="verifyCloudLink()">تۆمارکردن لە دەفتەر</button>
+    `;
+  }
+
+  function pickRightCloud(val, el) {
+    playSFX('select');
+    document.querySelectorAll('#cloudRoundArea .cloud-node').forEach(n => {
+      if (!n.textContent.includes(cloudRounds[cloudIdx].left)) n.classList.remove('selected');
+    });
+    el.classList.add('selected');
+    selectedRightCloud = val;
+  }
+
+  function verifyCloudLink() {
+    const r = cloudRounds[cloudIdx];
+    const fb = document.getElementById('cloudFeedback');
+    fb.classList.remove('hidden', 'ok', 'err');
+    if (selectedRightCloud === r.answer) {
+      playSFX('correct');
+      const pts = awardCorrect();
+      notebookData.links.push(r.record);
+      cloudIdx++;
+      fb.classList.add('ok');
+      fb.textContent = `ڕاستە! (${r.record}) لە پەڕەی سێیەمی دەفتەر نووسرا. (+${pts} خاڵ)`;
+      setTimeout(renderCloudRound, 900);
+    } else {
+      playSFX('incorrect');
+      const lossTxt = penalizeWrong();
+      fb.classList.add('err');
+      fb.textContent = `پەیوەندییەکە هەڵەیە! دووبارە هەڵبژێرە${lossTxt}`;
+    }
+  }
+
+  let blankStep = 0;
+  function startThoughtBlanks() {
+    blankStep = 0;
+    goScene('s2_p5', 's2_p6', true, 'transition');
+    renderBlankStep();
+  }
+
+  function renderBlankStep() {
+    const area = document.getElementById('thoughtBlanksArea');
+    if (blankStep === 0) {
+      area.innerHTML = `<p>اختفاء _____ الطفولة</p>` +
+        ["أحلام", "أطلال", "أشباح"].map(o => `<button class="option-btn" onclick="checkBlank(0,'${o}',this)">${o}</button>`).join('');
+    } else if (blankStep === 1) {
+      area.innerHTML = `<p>ظهور _____ الكهولة</p>` +
+        ["اختفاء", "أشباح", "ظلام"].map(o => `<button class="option-btn" onclick="checkBlank(1,'${o}',this)">${o}</button>`).join('');
+    } else if (blankStep === 2) {
+      area.innerHTML = `<p>إطلالة الليل من دون _____</p>` +
+        ["النجوم", "الأزهار", "الكواكب"].map(o => `<button class="option-btn" onclick="checkBlank(2,'${o}',this)">${o}</button>`).join('');
+    } else {
+      area.innerHTML = `<p><strong>پرسیاری کۆتایی:</strong> هۆکاری تشاؤمی سلمى چییە؟ الخوف من اختفاء السعادة في عمر:</p>` +
+        ["الكهولة", "الطفولة", "الشيخوخة", "الشباب"].map(o => `<button class="option-btn" onclick="checkBlank(3,'${o}',this)">${o}</button>`).join('');
+    }
+  }
+
+  function checkBlank(step, val, btn) {
+    playSFX('select');
+    const answers = ["أحلام", "أشباح", "النجوم", "الشيخوخة"];
+    const fb = document.getElementById('thoughtFeedback');
+    fb.classList.remove('hidden', 'ok', 'err');
+    if (val === answers[step]) {
+      playSFX('correct');
+      btn.classList.add('correct');
+      const pts = awardCorrect();
+      fb.classList.add('ok');
+      fb.textContent = `ڕاستە! (+${pts} خاڵ)`;
+      blankStep++;
+      setTimeout(() => {
+        if (blankStep < 4) renderBlankStep();
+        else finishStage2();
+      }, 900);
+    } else {
+      playSFX('incorrect');
+      btn.classList.add('wrong');
+      const lossTxt = penalizeWrong();
+      fb.classList.add('err');
+      fb.textContent = `هەڵەیە! دووبارە هەوڵبدەرەوە${lossTxt}`;
+    }
+  }
+
+  async function finishStage2() {
+    clearInterval(mainInterval);
+    playSFX('creak');
+    goScene('s2_p6', 's2_p7', false, 'creak');
+    const added = await saveStageResultToCloud(2);
+    const rankNote = added ? "تۆمار کرا لە ڕانکینگ" : "پێشتر یەکەم جار تۆمار کراوە (دووبارە ناچێتە ڕانکینگ)";
+    document.getElementById('stage2SummaryBox').innerHTML = `
+      <strong>کۆتایی قۆناغی دووەم — ${genderTitle} ${detectiveName} (${fullName}):</strong><br>
+      • کاتی قۆناغی دووەم: <strong>${formatTime(totalSeconds)}</strong><br>
+      • کۆی هەڵەکان: <strong>${mistakes}</strong><br>
+      • کۆی خاڵ: <strong>${score} خاڵ</strong><br>
+      • دۆخی ڕانکینگ: <strong>${rankNote}</strong>
+    `;
+  }
+
+  function openNotebookModal() {
+    playSFX('paper');
+    document.getElementById('persistentNotebookContent').innerHTML = `
+      <h4>لاپەڕەی یەکەم — شیعرە دۆزراوەکان:</h4>
+      <ul>${notebookData.poems.length ? notebookData.poems.map(p => `<li>${p}</li>`).join('') : '<li>هێشتا هیچ شیعرێک نەدۆزراوەتەوە</li>'}</ul>
+      <h4>لاپەڕەی دووەم — وشە و واتاکان:</h4>
+      <ul>${notebookData.words.length ? notebookData.words.map(w => `<li>${w}</li>`).join('') : '<li>هێشتا وشە تۆمار نەکراوە</li>'}</ul>
+      <h4>لاپەڕەی سێیەم — پەیوەندیی پەڵەهەورەکان:</h4>
+      <ul>${notebookData.links.length ? notebookData.links.map(l => `<li>${l}</li>`).join('') : '<li>هێشتا پەیوەندی تۆمار نەکراوە</li>'}</ul>
+    `;
+    document.getElementById('notebookModal').classList.remove('hidden');
+  }
+
+  function renderRankStageView() {
+    const arr = activeRankStage === 1 ? rankingsStage1 : rankingsStage2;
+    const sorted = [...arr].sort((a, b) => (b.score - a.score) || (a.time_sec - b.time_sec));
+    const container = document.getElementById('rankListContainer');
+    if (!sorted.length) {
+      container.innerHTML = `<p style="color:#9ca3af;">هێشتا کەس ئەم قۆناغەی تەواو نەکردووە.</p>`;
+      return;
+    }
+    container.innerHTML = sorted.map((item, i) => {
+      let medal = `#${i + 1}`, cls = '';
+      if (i === 0) { medal = '🥇 #1'; cls = 'gold'; }
+      else if (i === 1) { medal = '🥈 #2'; cls = 'silver'; }
+      else if (i === 2) { medal = '🥉 #3'; cls = 'bronze'; }
+      return `<div class="rank-row ${cls}">
+        <span>${medal} — ${item.gender || ''} ${item.nickname} (${item.full_name})</span>
+        <span>${item.score} خاڵ | ${formatTime(item.time_sec)}</span>
+      </div>`;
+    }).join('');
+  }
+
+  function selectRankStage(stageNum) {
+    playSFX('select');
+    activeRankStage = stageNum;
+    document.getElementById('rankTab1').classList.toggle('active', stageNum === 1);
+    document.getElementById('rankTab2').classList.toggle('active', stageNum === 2);
+    renderRankStageView();
+  }
+
+  async function openRankModal() {
+    playSFX('button');
+    await fetchCloudRankings();
+    selectRankStage(activeRankStage);
+    document.getElementById('rankModal').classList.remove('hidden');
+  }
+
+  function openResetModal() {
+    playSFX('button');
+    document.getElementById('teacherCodeInput').value = '';
+    document.getElementById('resetFeedback').classList.add('hidden');
+    document.getElementById('resetModal').classList.remove('hidden');
+  }
+
+  async function confirmTeacherReset() {
+    const code = document.getElementById('teacherCodeInput').value.trim();
+    const fb = document.getElementById('resetFeedback');
+    fb.classList.remove('hidden', 'ok', 'err');
+    if (code !== "83830813") {
+      playSFX('incorrect');
+      fb.classList.add('err');
+      fb.textContent = "کۆدی مامۆستا هەڵەیە!";
+      return;
+    }
+    playSFX('unlock');
+    rankingsStage1 = [];
+    rankingsStage2 = [];
+    localStorage.removeItem("literary_account");
+    localStorage.removeItem("literary_accounts_list");
+    localStorage.removeItem("literary_rank_s1");
+    localStorage.removeItem("literary_rank_s2");
+    if (SUPABASE_URL.startsWith("http")) {
+      try {
+        await fetch(`${SUPABASE_URL}/rest/v1/rankings?id=gt.0`, {
+          method: "DELETE",
+          headers: { apikey: SUPABASE_ANON_KEY, Authorization: `Bearer ${SUPABASE_ANON_KEY}` }
+        });
+        await fetch(`${SUPABASE_URL}/rest/v1/accounts?id=gt.0`, {
+          method: "DELETE",
+          headers: { apikey: SUPABASE_ANON_KEY, Authorization: `Bearer ${SUPABASE_ANON_KEY}` }
+        });
+      } catch (_) {}
+    }
+    fb.classList.add('ok');
+    fb.textContent = "ڕیسێت کرا! پەڕەکە نوێ دەبێتەوە...";
+    setTimeout(() => location.reload(), 900);
+  }
+
+  function closeModal(id) { document.getElementById(id).classList.add('hidden'); }
+  function closeModalOnBackdrop(e, id) { if (e.target === e.currentTarget) closeModal(id); }
+
+  function updateHUD() {
+    document.getElementById('scoreDisplay').textContent = score;
+    document.getElementById('mistakesDisplay').textContent = mistakes;
+    document.getElementById('qTimerDisplay').textContent = formatTime(questionSeconds);
+    document.getElementById('totalTimerDisplay').textContent = formatTime(totalSeconds);
+  }
+
+  window.addEventListener("DOMContentLoaded", async () => {
+    await fetchCloudRankings();
+    const savedRaw = localStorage.getItem("literary_account");
+    if (savedRaw) {
+      try {
+        const saved = JSON.parse(savedRaw);
+        if (saved && saved.full_name) {
+          applyIdentityAndOpenMenu(saved.full_name, saved.nickname, saved.gender);
+        }
+      } catch (_) {}
+    }
+  });
 </script>
 </body>
 </html>
